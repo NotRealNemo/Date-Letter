@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-image: url("minecraft-wallpaper.jpg");
+      background-size: cover;
+      background-position: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 45px;
+      text-shadow: 3px 3px black;
+    }
+
+    button {
+      font-size: 22px;
+      padding: 15px 45px;
+      margin: 15px;
+      border: none;
+      border-radius: 18px;
+      background: pink;
+      cursor: pointer;
+      box-shadow: 0 0 15px hotpink;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.65);
+      padding: 30px;
+      border-radius: 25px;
+      max-width: 600px;
+      box-shadow: 0 0 20px pink;
+    }
+
+    .rose {
+      font-size: 100px;
+      animation: pop 0.8s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+
+    li {
+      font-size: 24px;
+      margin: 15px;
+      list-style: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- First screen -->
+  <div id="askScreen" class="screen">
+    <h1>Would you like to go out on a date?</h1>
+    <div>
+      <button onclick="showLetter()">Yes</button>
+      <button onclick="showLetter()">Yes</button>
+    </div>
+  </div>
+
+  <!-- Rose + love letter screen -->
+  <div id="letterScreen" class="screen hidden">
+    <div class="card">
+      <div class="rose">🌹</div>
+      <h2> a rose unworthy of your grace  </h2>
+
+     <p style="line-height:1.8; font-size:20px;">
+
+To the lady who unknowingly reigns over my heart,<br><br>
+
+If these humble words have found their way into your hands, then fortune has shown me a kindness I scarcely deserve.<br><br>
+
+Were I born beneath a grand banner, clad in gold and crowned with honor, perhaps I would have approached you without trembling. Yet I am but an ordinary soul, standing before someone who, in my eyes, possesses a grace worthy of kingdoms.<br><br>
+
+I have no castle to offer you.<br>
+No throne upon which to seat you.<br>
+No riches that could rival your worth.<br><br>
+
+What I possess is simpler.<br><br>
+
+A heart that has chosen you without hesitation.<br><br>
+
+Every laugh we have shared has become a memory I guard as though it were a priceless treasure. Every moment beside you has quietly become one of my favorite places to exist.<br><br>
+
+So, before I ask anything more of fate...<br><br>
+
+May I ask something of you?<br><br>
+
+Would you allow this humble admirer the honor of taking you on a date?<br><br>
+
+This little rose is yours...<br><br>
+
+For all the times my roses never reached your hands.<br><br>
+
+Not because it could ever equal your beauty, but because it is the closest thing I could offer that reminded me of it.<br><br>
+
+Thank you...<br><br>
+
+For unknowingly making my world brighter simply by being in it.<br><br>
+
+From a humble peasant,<br><br>
+
+To you,<br><br>
+
+<b>My Princess.</b>
+
+</p>
+
+      <button onclick="showDateList()">Proceed to date list</button>
+    </div>
+  </div>
+
+  <!-- Date list screen -->
+  <div id="dateScreen" class="screen hidden">
+    <div class="card">
+      <h1>Our Date List 🤍</h1>
+
+      <ul>
+        <li>🎮 Roblox date in jazz game</li>
+        <li>🎬 Movie: 5 Feet Apart</li>
+        <li>🕹️ Little Alchemy 2</li>
+      </ul>
+
+      <h2>I can’t wait 🤍</h2>
+    </div>
+  </div>
+
+  <script>
+    function showLetter() {
+      document.getElementById("askScreen").classList.add("hidden");
+      document.getElementById("letterScreen").classList.remove("hidden");
+    }
+
+    function showDateList() {
+      document.getElementById("letterScreen").classList.add("hidden");
+      document.getElementById("dateScreen").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
